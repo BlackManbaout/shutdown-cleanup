@@ -1,0 +1,22 @@
+{
+  "grace_ms": 800,
+  "retry_ms": 400,
+  "targets": [
+    "Doubao",
+    "GameViewer",
+    "LenovoAppStore",
+    "LenovoTray",
+    "LenovoInternetSoftwareFramework",
+    "Nahimic3",
+    "nahimicNotifSys",
+    "wallpaper32",
+    "Rainmeter",
+    "Steam++",
+    "Steam++.Accelerator",
+    "fastpdf",
+    "SOGOUSmartAssistant",
+    "哔哩哔哩"
+  ],
+  "extra_targets": [],
+  "never_kill": []
+}
