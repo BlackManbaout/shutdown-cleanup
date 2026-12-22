@@ -1,6 +1,7 @@
 {
-  "grace_ms": 800,
+  "grace_ms": 1500,
   "retry_ms": 400,
+  "skip_dialogs": true,
   "targets": [
     "Doubao",
     "GameViewer",
