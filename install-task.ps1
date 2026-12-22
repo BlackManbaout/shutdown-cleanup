@@ -73,8 +73,14 @@ $xml = @"
 "@
 
 $existing = Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
-if ($existing) { Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false }
+try {
+  if ($existing) { Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false }
+  Register-ScheduledTask -TaskName $TaskName -Xml $xml -Force -ErrorAction Stop | Out-Null
+} catch {
+  Write-Host "[x] 注册失败：$($_.Exception.Message)"
+  Write-Host "    注册计划任务需要管理员权限，请用「以管理员身份运行」重试 install-task.cmd。"
+  exit 1
+}
 
-Register-ScheduledTask -TaskName $TaskName -Xml $xml -Force | Out-Null
 Write-Host "[ok] 已注册计划任务 $TaskName -> $Exe"
 Get-ScheduledTask -TaskName $TaskName | Select-Object TaskName, State | Format-List
